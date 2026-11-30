@@ -183,30 +183,5 @@
         </div>
     </div>
 
-    <script src="../common/storage.js"></script>
-    <script src="../common/clinic-data.js"></script>
-    <script src="../common/clinic-bridge.js"></script>
-    <script src="lab-common.js"></script>
-    <script>
-        (function () {
-            if (!LAB_OK) return;
-            mountLabShell("home", "Laboratory Dashboard");
-
-            function refresh() {
-                const orders = getData("lab_orders");
-                document.getElementById("statPending").textContent =
-                    orders.filter(o => o.status !== "Completed").length;
-                document.getElementById("statDone").textContent =
-                    orders.filter(o => o.status === "Completed" && o.completedDate === todayKey()).length;
-                document.getElementById("statTests").textContent =
-                    getData("lab_tests").length;
-            }
-
-            refresh();
-            window.addEventListener("storage", refresh);
-            setInterval(refresh, 4000);
-        })();
-    </script>
-
 </body>
 </html>
